@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloque 3: Enfoque de Verdadero o Falso</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #004d40;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #004d40;
+            margin: 0;
+            font-size: 24px;
+        }
+        #cronometro {
+            background-color: #e0f2f1;
+            color: #004d40;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            border: 1px solid #00796b;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            border-radius: 6px;
+        }
+        .question p {
+            font-weight: bold;
+        }
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        .justificacion {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e0f2f1;
+            border-left: 4px solid #00796b;
+            font-size: 14px;
+            color: #004d40;
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        button {
+            background-color: #00796b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #004d40;
+        }
+        button.btn-reset {
+            background-color: #c62828;
+        }
+        button.btn-reset:hover {
+            background-color: #8e0000;
+        }
+        #resultado {
+            background-color: #e0f2f1;
+            border: 2px solid #00796b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 18px;
+            color: #004d40;
+            display: none;
+        }
+        #resultado h3 {
+            margin-top: 0;
+            color: #004d40;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .stat-item span {
+            display: block;
+            font-size: 22px;
+            margin-top: 5px;
+        }
+        .stat-aciertos { color: #2e7d32; }
+        .stat-fallos { color: #c62828; }
+        .stat-blanco { color: #f57f17; }
+        
+        .correct {
+            border: 1px solid #2e7d32;
+            background-color: #e8f5e9;
+        }
+        .incorrect {
+            border: 1px solid #c62828;
+            background-color: #ffebee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-flex">
+        <h1>Bloque 3: Enfoque de Verdadero o Falso</h1>
+        <div id="cronometro">⏱️ 00:00</div>
+    </div>
+    
+    <form id="quizForm">
+        <!-- P1 -->
+        <div class="question" data-answer="a" id="q1">
+            <p>1. La seguridad pasiva en un establecimiento hotelero se encarga de analizar los accidentes que han ocurrido para ver cómo evitarlos, mientras que la seguridad activa se encarga de prever posibles accidentes.</p>
+            <div class="options">
+                <label><input type="radio" name="p1" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p1" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p1" value="c"> c) Solo es verdadero en cuanto a los accidentes laborales del personal.</label>
+                <label><input type="radio" name="p1" value="d"> d) Solo es verdadero para hoteles de más de cuatro estrellas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. La seguridad pasiva analiza los accidentes ocurridos para evitar su repetición, mientras que la activa busca prever y anticiparse a los accidentes.</div>
+        </div>
+        <!-- P2 -->
+        <div class="question" data-answer="b" id="q2">
+            <p>2. La dirección de un hotel no puede delegar bajo ninguna circunstancia la gestión de los procesos de seguridad en ningún equipo o departamento.</p>
+            <div class="options">
+                <label><input type="radio" name="p2" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p2" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p2" value="c"> c) Solo puede delegarlo si el hotel permanece cerrado en temporada baja.</label>
+                <label><input type="radio" name="p2" value="d"> d) Solo puede delegarlo en la Policía Nacional o Guardia Civil.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. La dirección es responsable pero PUEDE delegar la gestión en un equipo encargado, manteniéndose este bajo su dependencia.</div>
+        </div>
+        <!-- P3 -->
+        <div class="question" data-answer="a" id="q3">
+            <p>3. En caso de constituirse un gabinete de crisis para intervenir en situaciones de emergencia en un hotel, su responsable debe ser un miembro de la dirección.</p>
+            <div class="options">
+                <label><input type="radio" name="p3" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p3" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p3" value="c"> c) Solo es obligatorio si hay más de 500 clientes alojados.</label>
+                <label><input type="radio" name="p3" value="d"> d) Su responsable debe ser siempre el jefe del equipo de limpieza.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Si se constituye un gabinete de crisis, la normativa del tema especifica que su responsable debe ser un miembro de la dirección.</div>
+        </div>
+        <!-- P4 -->
+        <div class="question" data-answer="b" id="q4">
+            <p>4. El documento formal que contiene todas las condiciones del contrato suscrito entre el asegurador y el asegurado se denomina "prima".</p>
+            <div class="options">
+                <label><input type="radio" name="p4" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p4" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p4" value="c"> c) Verdadero solo si incluye coberturas contra incendios.</label>
+                <label><input type="radio" name="p4" value="d"> d) Falso, porque se denomina tomador del seguro.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. La "prima" es el precio o importe que se paga por el seguro; el documento que contiene las condiciones es la "póliza".</div>
+        </div>
+        <!-- P5 -->
+        <div class="question" data-answer="a" id="q5">
+            <p>5. Si un cliente pierde la llave tarjeta de su habitación, al reconfigurar y emitir una nueva llave desde recepción, la anterior queda automáticamente descodificada.</p>
+            <div class="options">
+                <label><input type="radio" name="p5" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p5" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p5" value="c"> c) Solo si la tarjeta es de banda magnética antigua.</label>
+                <label><input type="radio" name="p5" value="d"> d) Solo si el cliente abona una penalización en recepción.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Al emitir una nueva tarjeta por pérdida, la anterior se descodifica automáticamente impidiendo su uso si alguien la encuentra.</div>
+        </div>
+        <!-- P6 -->
+        <div class="question" data-answer="b" id="q6">
+            <p>6. Las llaves maestras en un hotel pueden estar en posesión de cualquier trabajador del establecimiento que tenga turno de noche.</p>
+            <div class="options">
+                <label><input type="radio" name="p6" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p6" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p6" value="c"> c) Solo si trabajan en el departamento de mantenimiento.</label>
+                <label><input type="radio" name="p6" value="d"> d) Solo en hoteles de una y dos estrellas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. Las llaves maestras están únicamente en posesión de la gobernanta y de la dirección.</div>
+        </div>
+        <!-- P7 -->
+        <div class="question" data-answer="a" id="q7">
+            <p>7. Si en un hotel se pierde una llave maestra, el protocolo de seguridad exige que esta sea desconfigurada de manera inmediata.</p>
+            <div class="options">
+                <label><input type="radio" name="p7" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p7" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p7" value="c"> c) Solo si se pierde fuera del recinto del hotel.</label>
+                <label><input type="radio" name="p7" value="d"> d) Solo si la pérdida ocurre durante un simulacro de emergencia.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. En caso de pérdida de una llave maestra, debe procederse a su desconfiguración de manera inmediata por motivos de seguridad.</div>
+        </div>
+        <!-- P8 -->
+        <div class="question" data-answer="b" id="q8">
+            <p>8. Las cámaras de seguridad instaladas en un hotel pueden colocarse en el interior de despachos y de la recepción con la finalidad de controlar el trabajo del personal.</p>
+            <div class="options">
+                <label><input type="radio" name="p8" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p8" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p8" value="c"> c) Solo si el personal da su consentimiento por escrito.</label>
+                <label><input type="radio" name="p8" value="d"> d) Solo en el horario nocturno.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. La norma especifica que las cámaras no pueden instalarse en zonas internas (despachos, recepción...) para controlar al personal.</div>
+        </div>
+        <!-- P9 -->
+        <div class="question" data-answer="b" id="q9">
+            <p>9. En las cajas fuertes instaladas en las habitaciones de hoteles de cuatro estrellas o superiores, el hotel asume una responsabilidad total en caso de robo de los bienes guardados.</p>
+            <div class="options">
+                <label><input type="radio" name="p9" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p9" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p9" value="c"> c) Solo si el cliente deja la puerta de la habitación abierta.</label>
+                <label><input type="radio" name="p9" value="d"> d) Solo si el importe robado supera los 10.000 euros.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. Las cajas fuertes de habitación reducen la responsabilidad del hotel por robo (el hotel no responderá ante estos robos).</div>
+        </div>
+        <!-- P10 -->
+        <div class="question" data-answer="a" id="q10">
+            <p>10. El hotel es totalmente responsable en caso de robo de los bienes o dinero custodiados en la caja fuerte de la recepción.</p>
+            <div class="options">
+                <label><input type="radio" name="p10" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p10" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p10" value="c"> c) Solo si la caja fuerte carece de doble llave.</label>
+                <label><input type="radio" name="p10" value="d"> d) Solo si el robo es realizado por personal externo.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Respecto a la caja fuerte de recepción, el hotel asume una responsabilidad total en caso de robo.</div>
+        </div>
+        <!-- P11 -->
+        <div class="question" data-answer="a" id="q11">
+            <p>11. El generador eléctrico de emergencia debe garantizar el suministro de energía al alumbrado de emergencia durante una autonomía mínima de una hora.</p>
+            <div class="options">
+                <label><input type="radio" name="p11" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p11" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p11" value="c"> c) Debe garantizar una autonomía mínima de 24 horas.</label>
+                <label><input type="radio" name="p11" value="d"> d) Solo es necesario en hoteles situados en zonas rurales.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. El generador de emergencia debe dar energía al alumbrado de emergencia con una autonomía mínima de una hora.</div>
+        </div>
+        <!-- P12 -->
+        <div class="question" data-answer="b" id="q12">
+            <p>12. La Orden de 25 de septiembre de 1979 establece las medidas de regulación relativas al contrato de seguro de responsabilidad civil obligatoria en hostelería.</p>
+            <div class="options">
+                <label><input type="radio" name="p12" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p12" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p12" value="c"> c) Solo aplica a restaurantes de más de tres tenedores.</label>
+                <label><input type="radio" name="p12" value="d"> d) Aplica exclusivamente a campings y alojamientos rurales.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. La Orden de 25 de septiembre de 1979 regula la prevención de incendios en establecimientos turísticos.</div>
+        </div>
+        <!-- P13 -->
+        <div class="question" data-answer="a" id="q13">
+            <p>13. El plano de evacuación del hotel debe fijarse en la puerta de la habitación o en sus proximidades para consulta directa del cliente.</p>
+            <div class="options">
+                <label><input type="radio" name="p13" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p13" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p13" value="c"> c) Solo es obligatorio colocarlo en la recepción principal.</label>
+                <label><input type="radio" name="p13" value="d"> d) Solo debe entregarse en mano en el momento del check-in.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. El plano de evacuación reducido para el cliente debe fijarse en la puerta de la habitación o en su proximidad.</div>
+        </div>
+        <!-- P14 -->
+        <div class="question" data-answer="a" id="q14">
+            <p>14. Los ejercicios de formación e instrucción en materia de emergencias para el personal del hotel deben realizarse al menos una vez al año.</p>
+            <div class="options">
+                <label><input type="radio" name="p14" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p14" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p14" value="c"> c) Deben realizarse mensualmente sin excepción.</label>
+                <label><input type="radio" name="p14" value="d"> d) Solo deben realizarse cuando se renueve al equipo directivo.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Al menos una vez al año deben realizarse ejercicios de formación para el personal del establecimiento.</div>
+        </div>
+        <!-- P15 -->
+        <div class="question" data-answer="b" id="q15">
+            <p>15. Un fuego provocado por aceite ardiendo en la cocina de un hotel se puede apagar de forma segura y eficaz utilizando directamente extintores de agua.</p>
+            <div class="options">
+                <label><input type="radio" name="p15" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p15" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p15" value="c"> c) Solo si el agua está mezclada con bicarbonato.</label>
+                <label><input type="radio" name="p15" value="d"> d) Solo si el aceite está a menos de 50 grados.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. El fuego de aceite ardiendo en cocinas NO se puede apagar con agua ni CO2; exige el uso de extintores de espuma.</div>
+        </div>
+        <!-- P16 -->
+        <div class="question" data-answer="a" id="q16">
+            <p>16. Las puertas de la zona de calderas en un hotel deben ser cortafuegos y ofrecer una resistencia al fuego acreditada de hasta dos horas.</p>
+            <div class="options">
+                <label><input type="radio" name="p16" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p16" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p16" value="c"> c) Solo se exige una resistencia de 15 minutos.</label>
+                <label><input type="radio" name="p16" value="d"> d) Las calderas no requieren puertas cortafuegos según la normativa.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Las puertas del cuarto de calderas deben ser cortafuegos con resistencia al fuego de hasta dos horas.</div>
+        </div>
+        <!-- P17 -->
+        <div class="question" data-answer="a" id="q17">
+            <p>17. La prevención busca evitar el inicio del fuego eliminando alguno de sus factores, mientras que la protección trata de evitar la propagación y sus consecuencias.</p>
+            <div class="options">
+                <label><input type="radio" name="p17" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p17" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p17" value="c"> c) Es al revés: la protección elimina el origen y la prevención evita el humo.</label>
+                <label><input type="radio" name="p17" value="d"> d) Ambos términos significan exactamente lo mismo en la legislación turística.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. La prevención actúa sobre las causas iniciales eliminando factores, y la protección limita la propagación y los daños.</div>
+        </div>
+        <!-- P18 -->
+        <div class="question" data-answer="b" id="q18">
+            <p>18. Los detectores ópticos de humo o fotoeléctricos se caracterizan por ser térmicos y medir la radiación de calor en las cocinas.</p>
+            <div class="options">
+                <label><input type="radio" name="p18" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p18" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p18" value="c"> c) Solo detectan fugas de gas propano o butano.</label>
+                <label><input type="radio" name="p18" value="d"> d) Solo funcionan si están conectados al grupo electrógeno.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. Los detectores ópticos detectan humo rápidamente (no calor); los que miden temperatura o calor son los termovelocímetros/detectores de calor.</div>
+        </div>
+        <!-- P19 -->
+        <div class="question" data-answer="b" id="q19">
+            <p>19. Durante un proceso de evacuación de emergencia en un hotel, los ascensores y escaleras mecánicas son medios prioritarios para agilizar el desalojo de las plantas altas.</p>
+            <div class="options">
+                <label><input type="radio" name="p19" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p19" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p19" value="c"> c) Solo se pueden usar los ascensores si los maneja el jefe de recepción.</label>
+                <label><input type="radio" name="p19" value="d"> d) Solo se pueden usar las escaleras mecánicas si van en sentido descendente.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. No se consideran ascensores ni escaleras mecánicas como medios de evacuación, estando expresamente prohibidos en emergencias.</div>
+        </div>
+        <!-- P20 -->
+        <div class="question" data-answer="a" id="q20">
+            <p>20. Al descargarse un extintor de dióxido de carbono (CO2), la expansión del gas provoca que su temperatura descienda hasta alcanzar valores de -79 °C.</p>
+            <div class="options">
+                <label><input type="radio" name="p20" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p20" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p20" value="c"> c) La temperatura desciende solo hasta los 0 °C.</label>
+                <label><input type="radio" name="p20" value="d"> d) La temperatura se eleva hasta los 100 °C por la presión.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Al liberarse la presión del CO2, la temperatura del agente extintor desciende drásticamente hasta -79 °C.</div>
+        </div>
+        <!-- P21 -->
+        <div class="question" data-answer="a" id="q21">
+            <p>21. Los extintores a base de compuestos de gas halón están actualmente prohibidos debido a su impacto negativo sobre la capa de ozono.</p>
+            <div class="options">
+                <label><input type="radio" name="p21" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p21" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p21" value="c"> c) Solo están prohibidos en hoteles de costa.</label>
+                <label><input type="radio" name="p21" value="d"> d) Solo están permitidos si se usan en espacios abiertos.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Los extintores de gas halón están prohibidos por normativa ambiental al dañar la capa de ozono.</div>
+        </div>
+        <!-- P22 -->
+        <div class="question" data-answer="a" id="q22">
+            <p>22. Las mantas apaga fuegos eliminan el incendio por sofocación, al impedir que el fuego disponga de oxígeno.</p>
+            <div class="options">
+                <label><input type="radio" name="p22" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p22" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p22" value="c"> c) Apagan el fuego por enfriamiento rápido mediante agua incorporada.</label>
+                <label><input type="radio" name="p22" value="d"> d) Solo se pueden utilizar en fuegos de origen eléctrico de alta tensión.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Las mantas ignífugas sofocan el fuego al privarlo del oxígeno necesario para la combustión.</div>
+        </div>
+        <!-- P23 -->
+        <div class="question" data-answer="a" id="q23">
+            <p>23. La Boca de Incendios Equipada (BIE) debe colocarse a una distancia de 5 metros respecto a las salidas de cada sector de incendios y a 1,5 metros del suelo.</p>
+            <div class="options">
+                <label><input type="radio" name="p23" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p23" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p23" value="c"> c) Debe instalarse en el techo de los pasillos.</label>
+                <label><input type="radio" name="p23" value="d"> d) Debe situarse a 10 metros del suelo para evitar manipulación.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Las BIEs deben instalarse a 5 metros de las salidas del sector y a una altura de 1,5 metros del suelo.</div>
+        </div>
+        <!-- P24 -->
+        <div class="question" data-answer="a" id="q24">
+            <p>24. La distancia máxima entre una BIE y la siguiente dentro de la misma instalación no debe superar los 50 metros.</p>
+            <div class="options">
+                <label><input type="radio" name="p24" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p24" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p24" value="c"> c) La distancia máxima debe ser de 5 metros.</label>
+                <label><input type="radio" name="p24" value="d"> d) No existe límite de distancia entre BIEs.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. La distancia máxima fijada entre dos BIEs consecutivas es de 50 metros.</div>
+        </div>
+        <!-- P25 -->
+        <div class="question" data-answer="a" id="q25">
+            <p>25. Tanto la columna seca como la columna húmeda son instalaciones destinadas al uso exclusivo de los equipos de bomberos.</p>
+            <div class="options">
+                <label><input type="radio" name="p25" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p25" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p25" value="c"> c) La columna seca es para clientes y la húmeda para bomberos.</label>
+                <label><input type="radio" name="p25" value="d"> d) Ambas deben ser operadas por el servicio de pisos del hotel.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Tanto la columna seca como la columna húmeda son equipos de uso exclusivo de los equipos de bomberos.</div>
+        </div>
+        <!-- P26 -->
+        <div class="question" data-answer="b" id="q26">
+            <p>26. El "Manual de Autoprotección para el Desarrollo del Plan de Emergencia" (Orden 29-11-1984) es una norma de estricto y obligado cumplimiento para todos los establecimientos hoteleros.</p>
+            <div class="options">
+                <label><input type="radio" name="p26" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p26" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p26" value="c"> c) Solo es obligatorio para hoteles rurales.</label>
+                <label><input type="radio" name="p26" value="d"> d) Solo es de obligado cumplimiento si hay más de 1.000 habitaciones.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. El texto indica expresamente que este manual sirve como guía de referencia y "(no de obligado cumplimiento)".</div>
+        </div>
+        <!-- P27 -->
+        <div class="question" data-answer="b" id="q27">
+            <p>27. El personal del hotel debe ser el primero en abandonar el edificio durante una evacuación para organizar la llegada de los bomberos desde la vía pública.</p>
+            <div class="options">
+                <label><input type="radio" name="p27" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p27" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p27" value="c"> c) Solo deben salir primero los empleados de prácticas.</label>
+                <label><input type="radio" name="p27" value="d"> d) Salen primero los recepcionistas con las cajas de caudales.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. El personal del hotel será el ÚLTIMO en salir, asegurándose de coordinar y evacuar a todos los clientes.</div>
+        </div>
+        <!-- P28 -->
+        <div class="question" data-answer="a" id="q28">
+            <p>28. Ante un pasillo completamente inundado por el humo, la recomendación de seguridad para el cliente es permanecer en la habitación, sellar la puerta con telas húmedas y hacerse visible en la ventana.</p>
+            <div class="options">
+                <label><input type="radio" name="p28" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p28" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p28" value="c"> c) La indicación es salir corriendo aguantando la respiración.</label>
+                <label><input type="radio" name="p28" value="d"> d) La indicación es abrir todas las ventanas para generar corriente de aire.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Ante la imposibilidad de salir por humo en el pasillo, hay que quedarse en la habitación, poner paños húmedos en las rendijas y señalar la presencia en la ventana.</div>
+        </div>
+        <!-- P29 -->
+        <div class="question" data-answer="a" id="q29">
+            <p>29. Para garantizar la máxima efectividad y realismo de un simulacro de evacuación hotelera, este debe realizarse contando con la participación de los clientes alojados.</p>
+            <div class="options">
+                <label><input type="radio" name="p29" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p29" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p29" value="c"> c) Está prohibido por ley realizar simulacros si hay clientes alojados.</label>
+                <label><input type="radio" name="p29" value="d"> d) Solo se debe realizar cuando el hotel esté cerrado por obras.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Para que un simulacro sea lo más real posible, debe realizarse junto con los clientes alojados.</div>
+        </div>
+        <!-- P30 -->
+        <div class="question" data-answer="b" id="q30">
+            <p>30. El simulacro de comunicación tiene como objetivo principal probar el sistema de megafonía externa de la zona de piscina.</p>
+            <div class="options">
+                <label><input type="radio" name="p30" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p30" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p30" value="c"> c) Sirve para verificar la velocidad de la conexión a internet.</label>
+                <label><input type="radio" name="p30" value="d"> d) Sirve para medir el nivel de ruido de los detectores de humo.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. El simulacro de comunicación analiza la efectividad del simulacro general midiendo tiempos y reacción de las personas ante la alarma.</div>
+        </div>
+        <!-- P31 -->
+        <div class="question" data-answer="b" id="q31">
+            <p>31. El hotel está obligado a hacerse cargo de la pérdida de cualquier objeto de valor que el cliente deje sobre la mesa o armario de su habitación.</p>
+            <div class="options">
+                <label><input type="radio" name="p31" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p31" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p31" value="c"> c) Solo si el cliente firma una declaración jurada al llegar.</label>
+                <label><input type="radio" name="p31" value="d"> d) Solo si la habitación dispone de terraza exterior.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. El hotel solo responde de los objetos y dinero que se hayan depositado formalmente en la caja fuerte de recepción.</div>
+        </div>
+        <!-- P32 -->
+        <div class="question" data-answer="a" id="q32">
+            <p>32. El acceso a la base de datos de clientes en el software del hotel debe realizarse mediante claves personales, únicas e intransferibles, restringidas por departamentos.</p>
+            <div class="options">
+                <label><input type="radio" name="p32" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p32" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p32" value="c"> c) Se requiere una única contraseña genérica compartida por todo el personal.</label>
+                <label><input type="radio" name="p32" value="d"> d) Es de acceso libre sin contraseña para facilitar las tareas administrativas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Por protección de datos, el acceso debe ser mediante claves personales e intransferibles según el departamento.</div>
+        </div>
+        <!-- P33 -->
+        <div class="question" data-answer="b" id="q33">
+            <p>33. Al presionar el botón antipánico en el mostrador de recepción, suena inmediatamente una alarma acústica de gran intensidad en el vestíbulo del hotel.</p>
+            <div class="options">
+                <label><input type="radio" name="p33" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p33" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p33" value="c"> c) Se cortan automáticamente las líneas telefónicas y la luz del edificio.</label>
+                <label><input type="radio" name="p33" value="d"> d) Se envían correos electrónicos informativos a todos los huéspedes.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. Es una alarma silenciosa en el hotel que manda una señal directa a la central de seguridad contratada.</div>
+        </div>
+        <!-- P34 -->
+        <div class="question" data-answer="a" id="q34">
+            <p>34. La normativa sobre la obligatoriedad o no de disponer de un socorrista en las piscinas de alojamientos turísticos depende exclusivamente de la regulación de cada Comunidad Autónoma.</p>
+            <div class="options">
+                <label><input type="radio" name="p34" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p34" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p34" value="c"> c) Es una regulación idéntica para toda la Unión Europea.</label>
+                <label><input type="radio" name="p34" value="d"> d) Depende del Ministerio de Trabajo e Inmigración.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. La obligatoriedad del socorrista en piscinas turísticas depende de la normativa de cada Comunidad Autónoma.</div>
+        </div>
+        <!-- P35 -->
+        <div class="question" data-answer="a" id="q35">
+            <p>35. En la Comunidad de Madrid, las piscinas de uso colectivo no requieren socorrista si su lámina de agua no supera los 240 metros cuadrados.</p>
+            <div class="options">
+                <label><input type="radio" name="p35" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p35" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p35" value="c"> c) Requieren socorrista solo si la piscina cubre más de 5 metros.</label>
+                <label><input type="radio" name="p35" value="d"> d) Siempre requieren dos socorristas sea cual sea su tamaño.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. El decreto de Madrid exime de socorrista a las piscinas con superficie de agua no superior a 240 m².</div>
+        </div>
+        <!-- P36 -->
+        <div class="question" data-answer="a" id="q36">
+            <p>36. En caso de no requerir socorrista, la piscina del hotel debe contar obligatoriamente con una cartelera que indique que los menores no pueden bañarse sin un adulto, además de mostrar el horario.</p>
+            <div class="options">
+                <label><input type="radio" name="p36" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p36" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p36" value="c"> c) Se debe vallar perimetralmente la piscina con acceso mediante llave.</label>
+                <label><input type="radio" name="p36" value="d"> d) No se requiere ningún tipo de señalización en la instalación.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Si no hay socorrista, debe indicarse la prohibición del baño a niños sin acompañante y mostrar los horarios.</div>
+        </div>
+        <!-- P37 -->
+        <div class="question" data-answer="a" id="q37">
+            <p>37. La Recomendación de la UE de 1986 contra incendios en hoteles es aplicable a establecimientos comerciales con alojamiento para al menos 20 huéspedes de pago no permanentes.</p>
+            <div class="options">
+                <label><input type="radio" name="p37" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p37" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p37" value="c"> c) Aplica únicamente a grandes resorts de más de 500 plazas.</label>
+                <label><input type="radio" name="p37" value="d"> d) Solo aplica a los hoteles ubicados dentro de los aeropuertos.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Se aplica a establecimientos que acojan al menos a 20 huéspedes de pago no permanentes.</div>
+        </div>
+        <!-- P38 -->
+        <div class="question" data-answer="a" id="q38">
+            <p>38. El Real Decreto 2059/1981, de 10 de abril, regula las condiciones de protección contra incendios en los edificios.</p>
+            <div class="options">
+                <label><input type="radio" name="p38" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p38" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p38" value="c"> c) Regula las licencias de apertura de restaurantes y bares.</label>
+                <label><input type="radio" name="p38" value="d"> d) Regula las tarifas mínimas de los alojamientos turísticos.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. El Real Decreto 2059/1981 aprueba la norma sobre condiciones de protección contra incendios en edificios.</div>
+        </div>
+        <!-- P39 -->
+        <div class="question" data-answer="a" id="q39">
+            <p>39. La Gobernanta es la figura responsable de diseñar los procesos de limpieza de las habitaciones y de las zonas nobles, así como de avisar de desperfectos peligrosos.</p>
+            <div class="options">
+                <label><input type="radio" name="p39" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p39" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p39" value="c"> c) La responsabilidad del diseño de la limpieza recae sobre el Jefe de Seguridad.</label>
+                <label><input type="radio" name="p39" value="d"> d) El diseño de la limpieza lo ejecuta la empresa de prevención de riesgos ajena.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. La Gobernanta diseña los procesos de limpieza y notifica riesgos como enchufes o cables defectuosos.</div>
+        </div>
+        <!-- P40 -->
+        <div class="question" data-answer="a" id="q40">
+            <p>40. En la evacuación de un hospital, la principal diferencia organizativa respecto a un hotel es que la mayoría de los pacientes no pueden desalojar el edificio por su propio pie.</p>
+            <div class="options">
+                <label><input type="radio" name="p40" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p40" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p40" value="c"> c) No existe ninguna diferencia en la evacuación de ambos edificios.</label>
+                <label><input type="radio" name="p40" value="d"> d) En los hospitales la evacuación se hace exclusivamente por las ventanas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. A diferencia de un hotel, la mayoría de enfermos ingresados no pueden evacuarse por su propio pie.</div>
+        </div>
+        <!-- P41 -->
+        <div class="question" data-answer="a" id="q41">
+            <p>41. Los ascensores en los hospitales deben permitir el transporte de camas, soportar una carga cercana a los 600 kg y tener energía garantizada en emergencia durante al menos 1 hora.</p>
+            <div class="options">
+                <label><input type="radio" name="p41" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p41" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p41" value="c"> c) En las emergencias hospitalarias está estrictamente prohibido usar ascensores en cualquier caso.</label>
+                <label><input type="radio" name="p41" value="d"> d) Los ascensores hospitalarios deben funcionar impulsados por contrapesos manuales.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Se exigen estas especificaciones técnicas y autonomía eléctrica para transporte de camas hospitalarias en emergencias.</div>
+        </div>
+        <!-- P42 -->
+        <div class="question" data-answer="a" id="q42">
+            <p>42. En las residencias de la tercera edad, la medida organizativa idónea de distribución asigna la planta baja a los ancianos con mayores problemas de movilidad.</p>
+            <div class="options">
+                <label><input type="radio" name="p42" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p42" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p42" value="c"> c) Se les asigna la planta más alta para facilitar la llegada de helicópteros de rescate.</label>
+                <label><input type="radio" name="p42" value="d"> d) Se distribuyen de manera aleatoria mediante sorteo diario.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Para facilitar el desalojo de personas con movilidad reducida, se las debe ubicar preferentemente en la planta baja.</div>
+        </div>
+        <!-- P43 -->
+        <div class="question" data-answer="a" id="q43">
+            <p>43. En los pasillos de las residencias de ancianos y hospitales, el ancho del corredor debe estar dimensionado para permitir la evacuación de camillas.</p>
+            <div class="options">
+                <label><input type="radio" name="p43" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p43" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p43" value="c"> c) Se exige únicamente un ancho para el paso de una persona en fila india.</label>
+                <label><input type="radio" name="p43" value="d"> d) El ancho no está regulado por normativa de edificación.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. El ancho del pasillo en estos centros debe permitir el paso y maniobra de camillas.</div>
+        </div>
+        <!-- P44 -->
+        <div class="question" data-answer="b" id="q44">
+            <p>44. En el caso de la evacuación de residencias escolares, el control del alumnado es más sencillo que en los adultos debido a la disciplina escolar.</p>
+            <div class="options">
+                <label><input type="radio" name="p44" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p44" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p44" value="c"> c) Se requiere que los escolares evacuen siempre sin acompañamiento de tutores.</label>
+                <label><input type="radio" name="p44" value="d"> d) La normativa prohíbe realizar simulacros en presencia de menores de edad.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. El texto indica que es MÁS difícil que los niños se controlen en emergencias, requiriendo simulacros periódicos.</div>
+        </div>
+        <!-- P45 -->
+        <div class="question" data-answer="a" id="q45">
+            <p>45. Los alojamientos no turísticos se regulan en materia de protección contra incendios a través del Código Técnico de la Edificación.</p>
+            <div class="options">
+                <label><input type="radio" name="p45" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p45" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p45" value="c"> c) Se regulan mediante las órdenes municipales de comercio local.</label>
+                <label><input type="radio" name="p45" value="d"> d) No están sujetos a ninguna normativa sobre incendios.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Los alojamientos no turísticos se rigen por el Código Técnico de la Edificación en materia de seguridad contra incendios.</div>
+        </div>
+        <!-- P46 -->
+        <div class="question" data-answer="b" id="q46">
+            <p>46. El desplazamiento por una zona invadida por humo denso debe realizarse erguido para salir lo más rápido posible.</p>
+            <div class="options">
+                <label><input type="radio" name="p46" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p46" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p46" value="c"> c) Debe realizarse saltando para evitar respirar los gases del suelo.</label>
+                <label><input type="radio" name="p46" value="d"> d) Debe realizarse corriendo de espaldas a la vía de salida.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. Debe hacerse agachado y protegiendo las vías respiratorias con un paño húmedo.</div>
+        </div>
+        <!-- P47 -->
+        <div class="question" data-answer="b" id="q47">
+            <p>47. Un extintor a base de agua con aditivos AFFF está especialmente indicado para la extinción de fuegos provocados por instalaciones eléctricas de alta tensión.</p>
+            <div class="options">
+                <label><input type="radio" name="p47" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p47" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p47" value="c"> c) Se utiliza para apagar fuegos de gases combustibles metano o butano.</label>
+                <label><input type="radio" name="p47" value="d"> d) Es el único extintor permitido en las cocinas para aceites hirviendo.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es falsa. Los extintores a base de agua o espumas acuosas (AFFF) conducen la electricidad y son peligrosos en fuegos eléctricos directos; la espuma AFFF es para hidrocarburos y orgánicos.</div>
+        </div>
+        <!-- P48 -->
+        <div class="question" data-answer="a" id="q48">
+            <p>48. En las cajas fuertes de recepción, la medida habitual de protección es la utilización de un sistema de doble llave para garantizar la seguridad.</p>
+            <div class="options">
+                <label><input type="radio" name="p48" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p48" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p48" value="c"> c) Se utilizan exclusivamente contraseñas numéricas cambiadas cada hora.</label>
+                <label><input type="radio" name="p48" value="d"> d) Las cajas de recepción no requieren ningún tipo de llave.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. La mayoría de los hoteles utilizan el sistema de doble llave en la caja fuerte de recepción como medida de seguridad.</div>
+        </div>
+        <!-- P49 -->
+        <div class="question" data-answer="a" id="q49">
+            <p>49. Los detectores de gas cortan automáticamente la llave de paso de suministro en caso de detectar una fuga en la instalación.</p>
+            <div class="options">
+                <label><input type="radio" name="p49" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p49" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p49" value="c"> c) Emiten una señal de luz pero no pueden actuar sobre las llaves de paso.</label>
+                <label><input type="radio" name="p49" value="d"> d) Requieren activación manual obligatoria mediante un interruptor general.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. Los detectores de gas automáticos están diseñados para cortar la llave de paso al detectar una fuga.</div>
+        </div>
+        <!-- P50 -->
+        <div class="question" data-answer="a" id="q50">
+            <p>50. La señalización de las vías de evacuación en un hotel debe realizarse con símbolos internacionales y contar con señalización luminosa en el suelo.</p>
+            <div class="options">
+                <label><input type="radio" name="p50" value="a"> a) Verdadero.</label>
+                <label><input type="radio" name="p50" value="b"> b) Falso.</label>
+                <label><input type="radio" name="p50" value="c"> c) Los símbolos deben estar redactados únicamente en la lengua oficial de la región.</label>
+                <label><input type="radio" name="p50" value="d"> d) Está prohibido el uso de elementos luminosos en los suelos de los pasillos.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La afirmación es verdadera. La señalización exige símbolos internacionales y contar con balizamiento/señalización luminosa en el suelo.</div>
+        </div>
+        <div class="btn-container">
+            <button type="button" onclick="corregirExamen()">Corregir Examen</button>
+            <button type="button" class="btn-reset" onclick="reiniciarExamen()">Reiniciar Test</button>
+        </div>
+    </form>
+
+    <div id="resultado">
+        <h3>Resultado del Simulacro</h3>
+        <p id="textoNota" style="font-size: 20px; font-weight: bold;"></p>
+        <p id="tiempoInvertido" style="font-size: 16px; margin: 5px 0; color: #00796b;"></p>
+        <div class="stats-grid">
+            <div class="stat-item stat-aciertos">Aciertos<span id="numAciertos">0</span></div>
+            <div class="stat-item stat-fallos">Fallos<span id="numFallos">0</span></div>
+            <div class="stat-item stat-blanco">Sin responder<span id="numBlanco">0</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let segundosTotales = 0;
+    let intervaloCronometro = setInterval(actualizarCronometro, 1000);
+    let examenTerminado = false;
+
+    function actualizarCronometro() {
+        if (!examenTerminado) {
+            segundosTotales++;
+            let minutos = Math.floor(segundosTotales / 60);
+            let segundos = segundosTotales % 60;
+            let minFormat = minutos < 10 ? '0' + minutos : minutos;
+            let segFormat = segundos < 10 ? '0' + segundos : segundos;
+            document.getElementById('cronometro').innerText = `⏱️ ${minFormat}:${segFormat}`;
+        }
+    }
+
+    function corregirExamen() {
+        if (examenTerminado) return;
+        examenTerminado = true;
+
+        const questions = document.querySelectorAll('.question');
+        let aciertos = 0;
+        let fallos = 0;
+        let sinResponder = 0;
+        let total = questions.length;
+
+        questions.forEach((q, index) => {
+            const correctAnswer = q.getAttribute('data-answer');
+            const selectedOption = q.querySelector(`input[name="p${index + 1}"]:checked`);
+            const justificacionDiv = q.querySelector('.justificacion');
+            
+            justificacionDiv.style.display = 'block';
+
+            if (selectedOption) {
+                if (selectedOption.value === correctAnswer) {
+                    aciertos++;
+                    q.classList.remove('incorrect');
+                    q.classList.add('correct');
+                } else {
+                    fallos++;
+                    q.classList.remove('correct');
+                    q.classList.add('incorrect');
+                }
+            } else {
+                sinResponder++;
+                q.classList.remove('correct');
+                q.classList.add('incorrect');
+            }
+        });
+
+        const notaFinal = ((aciertos / total) * 10).toFixed(2);
+        
+        let minutos = Math.floor(segundosTotales / 60);
+        let segundos = segundosTotales % 60;
+        let tiempoTexto = minutos > 0 ? `${minutos} minutos y ${segundos} segundos` : `${segundos} segundos`;
+
+        document.getElementById('textoNota').innerText = `Nota Final: ${notaFinal} / 10`;
+        document.getElementById('tiempoInvertido').innerText = `Tiempo empleado: ${tiempoTexto}`;
+        document.getElementById('numAciertos').innerText = aciertos;
+        document.getElementById('numFallos').innerText = fallos;
+        document.getElementById('numBlanco').innerText = sinResponder;
+        
+        const resultadoDiv = document.getElementById('resultado');
+        resultadoDiv.style.display = 'block';
+        resultadoDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function reiniciarExamen() {
+        document.getElementById('quizForm').reset();
+        
+        const questions = document.querySelectorAll('.question');
+        questions.forEach(q => {
+            q.classList.remove('correct', 'incorrect');
+            const justificacionDiv = q.querySelector('.justificacion');
+            justificacionDiv.style.display = 'none';
+        });
+
+        document.getElementById('resultado').style.display = 'none';
+
+        segundosTotales = 0;
+        examenTerminado = false;
+        document.getElementById('cronometro').innerText = `⏱️ 00:00`;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
